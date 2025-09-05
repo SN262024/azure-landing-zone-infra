@@ -1,0 +1,19 @@
+terraform {
+  required_providers {
+    azurerm = {
+      source  = "hashicorp/azurerm"
+      version = "4.43.0"
+    }
+  }
+  backend "azurerm" {
+    resource_group_name  = "rg-surendra-infra"
+    storage_account_name = "stgsurendrainfra"
+    container_name       = "containersurendrainfra"
+    key                  = "prod.tfstate"
+  }
+}
+
+provider "azurerm" {
+  features {}
+  subscription_id = "ff9732b6-644f-42fb-aad3-79fa3d280afd"
+}
